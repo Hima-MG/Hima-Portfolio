@@ -9,7 +9,7 @@ const projects = [
   {
     index: "01",
     title: "Civilezy EMS + CRM",
-    description: "Employee Management System and CRM platform developed for business operations and workflow management.",
+    description: "Employee Management System and CRM platform built to automate business operations. Reduced manual employee and customer management workflows through a centralized management platform.",
     tags: ["Next.js", "Supabase", "Shadcn UI"],
     url: null,
     github: "https://github.com/Hima-MG",

@@ -44,15 +44,15 @@ export default function Contact() {
 
           {/* Big headline */}
           <motion.h2 {...f(0.07)} style={{ fontSize:"clamp(32px,5vw,64px)",fontWeight:900,letterSpacing:"-0.035em",lineHeight:1.07,color:"#fff",marginBottom:"18px" }}>
-            Looking for a Flutter Developer<br />
+            Looking for a Flutter Developer who can build<br />
             <span style={{ background:"linear-gradient(135deg,#3B82F6 0%,#8B5CF6 60%,#A78BFA 100%)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",backgroundClip:"text" }}>
-              who builds real products?
+              production-ready mobile and web apps?
             </span>
           </motion.h2>
 
           {/* Sub-headline */}
           <motion.p {...f(0.14)} style={{ fontSize:"clamp(26px,3.5vw,48px)",fontWeight:700,color:"rgba(255,255,255,0.18)",letterSpacing:"-0.025em",lineHeight:1.1,marginBottom:"32px" }}>
-            Let&apos;s talk.
+            Let&apos;s connect.
           </motion.p>
 
           {/* Supporting text */}

@@ -6,21 +6,21 @@ import { motion, useInView } from "framer-motion";
 /* ─────────────────────────────────────────────────────────────
    DATA
 ───────────────────────────────────────────────────────────── */
+const heroTech = {
+  name: "Flutter",
+  category: "Core Specialization",
+  tagline: "My primary technology. I build production-ready iOS, Android, and Web apps from a single Dart codebase.",
+  initial: "F",
+  color: "#54C5F8",
+  glow: "rgba(84,197,248,0.18)",
+  glowHover: "rgba(84,197,248,0.3)",
+  border: "rgba(84,197,248,0.22)",
+  borderHover: "rgba(84,197,248,0.55)",
+  bg: "rgba(84,197,248,0.04)",
+  bgHover: "rgba(84,197,248,0.075)",
+};
+
 const primaryStack = [
-  {
-    name: "Flutter",
-    category: "Mobile Framework",
-    tagline: "Builds iOS, Android & Web from a single codebase.",
-    initial: "F",
-    isEmoji: false,
-    color: "#54C5F8",
-    glow: "rgba(84,197,248,0.16)",
-    glowHover: "rgba(84,197,248,0.28)",
-    border: "rgba(84,197,248,0.14)",
-    borderHover: "rgba(84,197,248,0.5)",
-    bg: "rgba(84,197,248,0.025)",
-    bgHover: "rgba(84,197,248,0.065)",
-  },
   {
     name: "Firebase",
     category: "Backend & Cloud",
@@ -36,20 +36,6 @@ const primaryStack = [
     bgHover: "rgba(255,138,0,0.065)",
   },
   {
-    name: "Dart",
-    category: "Language",
-    tagline: "Typed, null-safe and expressive. The language of Flutter.",
-    initial: "D",
-    isEmoji: false,
-    color: "#0EA5E9",
-    glow: "rgba(14,165,233,0.14)",
-    glowHover: "rgba(14,165,233,0.26)",
-    border: "rgba(14,165,233,0.14)",
-    borderHover: "rgba(14,165,233,0.5)",
-    bg: "rgba(14,165,233,0.025)",
-    bgHover: "rgba(14,165,233,0.065)",
-  },
-  {
     name: "Next.js",
     category: "Web Framework",
     tagline: "Production-grade web platforms and portfolios.",
@@ -63,46 +49,171 @@ const primaryStack = [
     bg: "rgba(255,255,255,0.02)",
     bgHover: "rgba(255,255,255,0.05)",
   },
+  {
+    name: "Supabase",
+    category: "Backend & Database",
+    tagline: "Postgres, real-time subscriptions, and row-level security.",
+    initial: "⚡",
+    isEmoji: true,
+    color: "#3ECF8E",
+    glow: "rgba(62,207,142,0.14)",
+    glowHover: "rgba(62,207,142,0.26)",
+    border: "rgba(62,207,142,0.14)",
+    borderHover: "rgba(62,207,142,0.5)",
+    bg: "rgba(62,207,142,0.025)",
+    bgHover: "rgba(62,207,142,0.065)",
+  },
 ];
 
 const secondaryGroups: Array<{
   label: string;
   accent: string;
-  accentBg: string;
   items: Array<{ name: string; tag?: string }>;
 }> = [
   {
-    label: "Backend & Database",
-    accent: "#8B5CF6",
-    accentBg: "rgba(139,92,246,0.08)",
+    label: "Secondary Technologies",
+    accent: "#3B82F6",
     items: [
-      { name: "Supabase" },
+      { name: "Dart" },
+      { name: "React.js", tag: "Learning" },
       { name: "MySQL" },
       { name: "MongoDB" },
-      { name: "Firestore" },
     ],
   },
   {
-    label: "Development",
-    accent: "#3B82F6",
-    accentBg: "rgba(59,130,246,0.08)",
+    label: "Tools",
+    accent: "#8B5CF6",
     items: [
-      { name: "REST APIs" },
       { name: "Git" },
       { name: "GitHub" },
-    ],
-  },
-  {
-    label: "Emerging",
-    accent: "#10B981",
-    accentBg: "rgba(16,185,129,0.08)",
-    items: [
-      { name: "Machine Learning", tag: "Basics" },
-      { name: "Artificial Intelligence", tag: "Basics" },
-      { name: "Robotics", tag: "Basics" },
+      { name: "REST APIs" },
     ],
   },
 ];
+
+const foundational = [
+  { name: "Machine Learning", tag: "Basics" },
+  { name: "Artificial Intelligence", tag: "Basics" },
+  { name: "Robotics", tag: "Basics" },
+];
+
+/* ─────────────────────────────────────────────────────────────
+   HERO CARD — Flutter, the headline technology
+───────────────────────────────────────────────────────────── */
+function HeroCard({ delay, inView }: { delay: number; inView: boolean }) {
+  const [hovered, setHovered] = useState(false);
+  const tech = heroTech;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 32 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.7, delay }}
+      whileHover={{ y: -6 }}
+      onHoverStart={() => setHovered(true)}
+      onHoverEnd={() => setHovered(false)}
+      className="skills-hero-card"
+      style={{
+        position: "relative",
+        borderRadius: "var(--radius-xl)",
+        border: `1.5px solid ${hovered ? tech.borderHover : tech.border}`,
+        background: hovered ? tech.bgHover : tech.bg,
+        padding: "clamp(32px, 4vw, 52px)",
+        overflow: "hidden",
+        cursor: "default",
+        display: "flex",
+        alignItems: "center",
+        gap: "clamp(28px, 4vw, 48px)",
+        marginBottom: "clamp(20px, 2.5vw, 28px)",
+        boxShadow: hovered
+          ? `0 40px 100px ${tech.glow}, 0 0 0 1px ${tech.borderHover}`
+          : `0 24px 70px ${tech.glow}`,
+        transition: "border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease",
+      }}
+    >
+      <div
+        aria-hidden
+        style={{
+          position: "absolute", top: "-30%", right: "-8%",
+          width: "340px", height: "340px",
+          background: `radial-gradient(ellipse, ${hovered ? tech.glowHover : tech.glow} 0%, transparent 68%)`,
+          pointerEvents: "none",
+          transition: "background 0.4s ease",
+        }}
+      />
+      <div
+        aria-hidden
+        style={{
+          position: "absolute", top: 0, left: 0, height: "2px",
+          width: hovered ? "100%" : "0%",
+          background: `linear-gradient(90deg, transparent 0%, ${tech.color} 40%, ${tech.color} 60%, transparent 100%)`,
+          transition: "width 0.6s cubic-bezier(0.4,0,0.2,1)",
+        }}
+      />
+
+      {/* Badge */}
+      <div
+        style={{
+          width: "84px", height: "84px",
+          borderRadius: "22px",
+          background: `${tech.color}1c`,
+          border: `1.5px solid ${hovered ? tech.color + "55" : tech.color + "30"}`,
+          display: "flex", alignItems: "center", justifyContent: "center",
+          flexShrink: 0,
+          transition: "border-color 0.3s, background 0.3s",
+        }}
+      >
+        <span style={{
+          fontSize: "36px", fontWeight: 900,
+          color: tech.color, fontFamily: "monospace",
+          letterSpacing: "-0.03em",
+        }}>
+          {tech.initial}
+        </span>
+      </div>
+
+      {/* Content */}
+      <div style={{ position: "relative", zIndex: 1, minWidth: 0 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px", flexWrap: "wrap" }}>
+          <span style={{
+            fontFamily: "monospace",
+            fontSize: "0.66rem",
+            fontWeight: 700,
+            letterSpacing: "0.13em",
+            textTransform: "uppercase" as const,
+            color: tech.color,
+            padding: "4px 10px",
+            borderRadius: "999px",
+            border: `1px solid ${tech.color}40`,
+            background: `${tech.color}14`,
+          }}>
+            {tech.category}
+          </span>
+        </div>
+
+        <h3 style={{
+          fontSize: "clamp(34px, 4vw, 52px)",
+          fontWeight: 800,
+          color: "#fff",
+          letterSpacing: "-0.03em",
+          lineHeight: 1.02,
+          marginBottom: "12px",
+        }}>
+          {tech.name}
+        </h3>
+
+        <p style={{
+          fontSize: "0.9375rem",
+          color: "rgba(255,255,255,0.5)",
+          lineHeight: 1.68,
+          maxWidth: "460px",
+        }}>
+          {tech.tagline}
+        </p>
+      </div>
+    </motion.div>
+  );
+}
 
 /* ─────────────────────────────────────────────────────────────
    PRIMARY CARD
@@ -120,39 +231,36 @@ function PrimaryCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 28 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.65, delay }}
-      whileHover={{ y: -8 }}
+      transition={{ duration: 0.6, delay }}
+      whileHover={{ y: -6 }}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
       style={{
         position: "relative",
-        borderRadius: "var(--radius-xl)",
+        borderRadius: "var(--radius-lg)",
         border: `1px solid ${hovered ? tech.borderHover : tech.border}`,
         background: hovered ? tech.bgHover : tech.bg,
-        padding: "clamp(28px, 3.5vw, 44px)",
+        padding: "clamp(22px, 2.6vw, 32px)",
         overflow: "hidden",
         cursor: "default",
         boxShadow: hovered
-          ? `0 32px 80px ${tech.glow}, 0 0 0 1px ${tech.borderHover}`
+          ? `0 24px 60px ${tech.glow}, 0 0 0 1px ${tech.borderHover}`
           : `0 0 0 0 transparent`,
         transition: "border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease",
       }}
     >
-      {/* Corner ambient glow */}
       <div
         aria-hidden
         style={{
           position: "absolute", top: "-20%", right: "-10%",
-          width: "220px", height: "220px",
+          width: "160px", height: "160px",
           background: `radial-gradient(ellipse, ${hovered ? tech.glowHover : tech.glow} 0%, transparent 68%)`,
           pointerEvents: "none",
           transition: "background 0.4s ease",
         }}
       />
-
-      {/* Animated sweep line — slides in from left on hover */}
       <div
         aria-hidden
         style={{
@@ -163,36 +271,22 @@ function PrimaryCard({
         }}
       />
 
-      {/* Bottom-right subtle corner accent */}
-      <div
-        aria-hidden
-        style={{
-          position: "absolute", bottom: 0, right: 0,
-          width: "60px", height: "60px",
-          background: `radial-gradient(ellipse at 100% 100%, ${tech.glow} 0%, transparent 70%)`,
-          opacity: hovered ? 1 : 0,
-          transition: "opacity 0.4s ease",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* Badge */}
       <div
         style={{
-          width: "52px", height: "52px",
-          borderRadius: "16px",
+          width: "44px", height: "44px",
+          borderRadius: "14px",
           background: `${tech.color}18`,
           border: `1px solid ${hovered ? tech.color + "40" : tech.color + "22"}`,
           display: "flex", alignItems: "center", justifyContent: "center",
-          marginBottom: "28px", flexShrink: 0,
+          marginBottom: "20px", flexShrink: 0,
           transition: "border-color 0.3s, background 0.3s",
         }}
       >
         {tech.isEmoji ? (
-          <span style={{ fontSize: "24px" }}>{tech.initial}</span>
+          <span style={{ fontSize: "19px" }}>{tech.initial}</span>
         ) : (
           <span style={{
-            fontSize: "22px", fontWeight: 900,
+            fontSize: "18px", fontWeight: 900,
             color: tech.color, fontFamily: "monospace",
             letterSpacing: "-0.03em",
           }}>
@@ -201,72 +295,57 @@ function PrimaryCard({
         )}
       </div>
 
-      {/* Category label */}
       <p style={{
         fontFamily: "monospace",
-        fontSize: "0.64rem",
+        fontSize: "0.6rem",
         fontWeight: 600,
         letterSpacing: "0.13em",
         textTransform: "uppercase" as const,
         color: `${tech.color}88`,
-        marginBottom: "10px",
+        marginBottom: "8px",
       }}>
         {tech.category}
       </p>
 
-      {/* Tech name */}
       <h3 style={{
-        fontSize: "clamp(26px, 2.6vw, 36px)",
-        fontWeight: 800,
+        fontSize: "clamp(20px, 1.8vw, 24px)",
+        fontWeight: 700,
         color: "#fff",
-        letterSpacing: "-0.03em",
-        lineHeight: 1.05,
-        marginBottom: "14px",
+        letterSpacing: "-0.02em",
+        lineHeight: 1.1,
+        marginBottom: "10px",
       }}>
         {tech.name}
       </h3>
 
-      {/* Tagline */}
       <p style={{
-        fontSize: "0.9rem",
-        color: "rgba(255,255,255,0.42)",
-        lineHeight: 1.68,
-        maxWidth: "280px",
+        fontSize: "0.84rem",
+        color: "rgba(255,255,255,0.4)",
+        lineHeight: 1.62,
       }}>
         {tech.tagline}
       </p>
-
-      {/* Hover arrow indicator */}
-      <motion.div
-        animate={{ opacity: hovered ? 1 : 0, x: hovered ? 0 : -4 }}
-        transition={{ duration: 0.2 }}
-        style={{
-          position: "absolute", bottom: "clamp(28px,3.5vw,44px)", right: "clamp(28px,3.5vw,44px)",
-          color: tech.color, fontSize: "16px", fontWeight: 300,
-          opacity: 0,
-        }}
-      >
-        ↗
-      </motion.div>
     </motion.div>
   );
 }
 
 /* ─────────────────────────────────────────────────────────────
-   SECONDARY PILL
+   PILL
 ───────────────────────────────────────────────────────────── */
-function SecondaryPill({
+function SkillPill({
   name,
   tag,
   accent,
   delay,
   inView,
+  muted = false,
 }: {
   name: string;
   tag?: string;
   accent: string;
   delay: number;
   inView: boolean;
+  muted?: boolean;
 }) {
   const [hovered, setHovered] = useState(false);
 
@@ -281,13 +360,15 @@ function SecondaryPill({
         display: "inline-flex",
         alignItems: "center",
         gap: "7px",
-        padding: "7px 14px",
+        padding: muted ? "6px 13px" : "7px 14px",
         borderRadius: "999px",
-        fontSize: "0.8125rem",
+        fontSize: muted ? "0.78rem" : "0.8125rem",
         fontWeight: 500,
-        border: `1px solid ${hovered ? accent + "40" : "rgba(255,255,255,0.08)"}`,
-        background: hovered ? accent + "12" : "rgba(255,255,255,0.03)",
-        color: hovered ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.55)",
+        border: `1px solid ${hovered && !muted ? accent + "40" : "rgba(255,255,255,0.07)"}`,
+        background: hovered && !muted ? accent + "12" : "rgba(255,255,255,0.025)",
+        color: muted
+          ? "rgba(255,255,255,0.38)"
+          : hovered ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.55)",
         cursor: "default",
         whiteSpace: "nowrap" as const,
         transition: "border-color 0.25s, background 0.25s, color 0.25s",
@@ -300,10 +381,10 @@ function SecondaryPill({
           fontWeight: 600,
           letterSpacing: "0.06em",
           textTransform: "uppercase" as const,
-          color: accent,
+          color: muted ? "rgba(255,255,255,0.3)" : accent,
           padding: "2px 6px",
           borderRadius: "4px",
-          background: accent + "18",
+          background: muted ? "rgba(255,255,255,0.06)" : accent + "18",
           fontFamily: "monospace",
         }}>
           {tag}
@@ -320,11 +401,17 @@ export default function Skills() {
   const headerRef    = useRef(null);
   const headerInView = useInView(headerRef, { once: true, margin: "-60px" });
 
+  const heroRef    = useRef(null);
+  const heroInView = useInView(heroRef, { once: true, margin: "-80px" });
+
   const cardsRef    = useRef(null);
   const cardsInView = useInView(cardsRef, { once: true, margin: "-80px" });
 
   const secondaryRef    = useRef(null);
   const secondaryInView = useInView(secondaryRef, { once: true, margin: "-80px" });
+
+  const foundationRef    = useRef(null);
+  const foundationInView = useInView(foundationRef, { once: true, margin: "-80px" });
 
   return (
     <section
@@ -337,7 +424,6 @@ export default function Skills() {
         overflow: "hidden",
       }}
     >
-      {/* Section-level ambient glow */}
       <div
         aria-hidden
         style={{
@@ -381,12 +467,17 @@ export default function Skills() {
           </motion.p>
         </div>
 
-        {/* ── Primary 2×2 Card Grid ── */}
+        {/* ── Hero: Flutter ── */}
+        <div ref={heroRef} style={{ maxWidth: "960px" }}>
+          <HeroCard delay={0} inView={heroInView} />
+        </div>
+
+        {/* ── Primary 3-col Card Grid ── */}
         <div
           ref={cardsRef}
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(2, 1fr)",
+            gridTemplateColumns: "repeat(3, 1fr)",
             gap: "clamp(12px, 1.5vw, 18px)",
             marginBottom: "clamp(56px, 7vw, 80px)",
             maxWidth: "960px",
@@ -397,7 +488,7 @@ export default function Skills() {
             <PrimaryCard
               key={tech.name}
               tech={tech}
-              delay={i * 0.1}
+              delay={i * 0.08}
               inView={cardsInView}
             />
           ))}
@@ -430,7 +521,7 @@ export default function Skills() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
+            gridTemplateColumns: "repeat(2, 1fr)",
             gap: "clamp(24px, 3vw, 48px)",
             maxWidth: "960px",
           }}
@@ -443,7 +534,6 @@ export default function Skills() {
               animate={secondaryInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.55, delay: 0.1 + gi * 0.1 }}
             >
-              {/* Group header */}
               <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "16px" }}>
                 <div style={{
                   width: "6px", height: "6px", borderRadius: "50%",
@@ -462,10 +552,9 @@ export default function Skills() {
                 </span>
               </div>
 
-              {/* Pills */}
               <div style={{ display: "flex", flexWrap: "wrap", gap: "7px" }}>
                 {group.items.map((item, ii) => (
-                  <SecondaryPill
+                  <SkillPill
                     key={item.name}
                     name={item.name}
                     tag={item.tag}
@@ -479,47 +568,50 @@ export default function Skills() {
           ))}
         </div>
 
-        {/* ── Web stack note ── */}
+        {/* ── Foundational Knowledge — visually separated, muted ── */}
         <motion.div
+          ref={foundationRef}
           initial={{ opacity: 0 }}
-          animate={secondaryInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.55 }}
-          style={{ marginTop: "clamp(40px,5vw,56px)", display: "flex", alignItems: "center", gap: "12px", maxWidth: "960px" }}
+          animate={foundationInView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.5 }}
+          style={{ marginTop: "clamp(48px,6vw,64px)", maxWidth: "960px" }}
         >
-          <div style={{ height: "1px", flex: 1, background: "var(--border)" }} />
-          <div style={{
-            display: "flex", alignItems: "center", gap: "8px",
-            padding: "8px 16px",
-            borderRadius: "999px",
-            border: "1px solid var(--border)",
-            background: "var(--surface)",
+          <div style={{ height: "1px", background: "var(--border)", marginBottom: "24px" }} />
+          <p style={{
+            fontFamily: "monospace",
+            fontSize: "0.62rem",
+            fontWeight: 600,
+            letterSpacing: "0.12em",
+            textTransform: "uppercase" as const,
+            color: "rgba(255,255,255,0.2)",
+            marginBottom: "14px",
           }}>
-            <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#3B82F6", boxShadow: "0 0 6px rgba(59,130,246,0.7)", display: "inline-block" }} />
-            <span style={{ fontSize: "0.78rem", color: "rgba(255,255,255,0.38)", fontWeight: 500 }}>
-              React.js
-            </span>
-            <span style={{
-              fontSize: "0.6rem",
-              fontWeight: 600,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase" as const,
-              color: "#3B82F6",
-              padding: "2px 6px",
-              borderRadius: "4px",
-              background: "rgba(59,130,246,0.12)",
-              fontFamily: "monospace",
-            }}>
-              Learning
-            </span>
+            Foundational Knowledge
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "7px" }}>
+            {foundational.map((item, ii) => (
+              <SkillPill
+                key={item.name}
+                name={item.name}
+                tag={item.tag}
+                accent="#666"
+                delay={0.1 + ii * 0.05}
+                inView={foundationInView}
+                muted
+              />
+            ))}
           </div>
-          <div style={{ height: "1px", flex: 1, background: "var(--border)" }} />
         </motion.div>
 
       </div>
 
       <style>{`
-        /* Mobile: stack primary grid to 1 col */
         @media (max-width: 640px) {
+          .skills-hero-card {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            text-align: left;
+          }
           .skills-primary-grid {
             grid-template-columns: 1fr !important;
           }
@@ -527,10 +619,9 @@ export default function Skills() {
             grid-template-columns: 1fr !important;
           }
         }
-        /* Tablet: primary stays 2-col, secondary goes 1-col */
-        @media (max-width: 767px) and (min-width: 641px) {
-          .skills-secondary-grid {
-            grid-template-columns: 1fr 1fr !important;
+        @media (max-width: 900px) and (min-width: 641px) {
+          .skills-primary-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
           }
         }
       `}</style>
