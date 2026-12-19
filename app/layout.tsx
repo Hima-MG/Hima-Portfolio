@@ -1,88 +1,55 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Geist, Inter, Manrope } from "next/font/google";
+import { site } from "@/data/site";
+import Navigation from "@/components/layout/Navigation";
+import Cursor from "@/components/motion/Cursor";
+import ScrollProgress from "@/components/motion/ScrollProgress";
+import Loader from "@/components/motion/Loader";
 import "./globals.css";
 
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+
 export const metadata: Metadata = {
-  title: "Hima MG — Flutter Developer",
-  description:
-    "Flutter & Firebase Developer from Kerala, India. Building cross-platform mobile apps, web platforms, and scalable digital products. Open to Flutter Developer roles at product companies, startups, and international remote teams.",
-  keywords: [
-    "Flutter Developer Kerala",
-    "Flutter Developer India",
-    "Flutter Developer Portfolio",
-    "Firebase Developer",
-    "Next.js Developer",
-    "Mobile Application Developer",
-    "Dart Developer",
-    "Cross-platform Developer",
-    "Hima MG",
-    "IT Head",
-  ],
-  authors: [{ name: "Hima MG", url: "https://github.com/Hima-MG" }],
-  creator: "Hima MG",
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    title: "Hima MG — Flutter Developer",
-    description:
-      "Flutter & Firebase Developer building real mobile products. Open to Flutter Developer roles at product companies, startups, and international remote teams.",
-    siteName: "Hima MG Portfolio",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Hima MG — Flutter Developer",
-    description:
-      "Flutter & Firebase Developer building real mobile products. Open to Flutter Developer roles.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: "%s — Hima MG" },
+  description: site.description,
+  keywords: ["Hima MG", "Software Engineer Kerala", "Full-Stack Developer", "Next.js Developer", "Flutter Developer", "AI automation", "Digital product builder", "Supabase", "Firebase"],
+  authors: [{ name: site.name, url: site.github }],
+  creator: site.name,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", locale: "en_IN", url: site.url, siteName: "Hima MG", title: site.title, description: site.description },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = { themeColor: "#F7F9FC" };
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: "Software Engineer",
+  url: site.url,
+  email: `mailto:${site.email}`,
+  sameAs: [site.github, site.linkedin],
+  address: { "@type": "PostalAddress", addressRegion: "Kerala", addressCountry: "IN" },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Hima MG",
-              jobTitle: "Flutter Developer",
-              email: "himaammu656@gmail.com",
-              sameAs: [
-                "https://github.com/Hima-MG",
-                "https://www.linkedin.com/in/hima-m-g-954878259",
-              ],
-              address: {
-                "@type": "PostalAddress",
-                addressRegion: "Kerala",
-                addressCountry: "IN",
-              },
-            }),
-          }}
-        />
-      </head>
-      <body style={{ background: "#0A0A0A", color: "#FFFFFF", fontFamily: "Inter, system-ui, sans-serif" }}>
+    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${inter.variable} ${manrope.variable}`}>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem("hm-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-intro")}catch(e){}` }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
+          Skip to content
+        </a>
+        <Loader />
+        <ScrollProgress />
+        <Navigation />
+        <Cursor />
         {children}
       </body>
     </html>

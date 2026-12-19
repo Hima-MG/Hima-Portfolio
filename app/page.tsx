@@ -1,25 +1,27 @@
-"use client";
-
-import Navigation    from "@/components/Navigation";
-import Hero          from "@/components/Hero";
-import Skills        from "@/components/Skills";
-import FeaturedProject from "@/components/FeaturedProject";
-import Projects      from "@/components/Projects";
-import Experience    from "@/components/Experience";
-import Contact       from "@/components/Contact";
-import Footer        from "@/components/Footer";
+import Hero from "@/components/sections/Hero";
+import About from "@/components/sections/About";
+import Capabilities from "@/components/sections/Capabilities";
+import FeaturedWork from "@/components/projects/FeaturedWork";
+import Process from "@/components/sections/Process";
+import Archive from "@/components/projects/Archive";
+import Experience from "@/components/sections/Experience";
+import { Beyond, Stack, Teaching } from "@/components/sections/Knowledge";
+import Contact from "@/components/sections/Contact";
 
 export default function Home() {
   return (
-    <main style={{ background: "#0A0A0A", minHeight: "100vh" }}>
-      <Navigation />
+    <main id="main">
       <Hero />
-      <Skills />
-      <FeaturedProject />
-      <Projects />
+      <About />
+      <Capabilities />
+      <FeaturedWork />
+      <Process />
+      <Archive />
       <Experience />
+      <Teaching />
+      <Stack />
+      <Beyond />
       <Contact />
-      <Footer />
     </main>
   );
 }
